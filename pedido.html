@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Pedido de Materiais</title>
+  <style>
+  body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Times New Roman', Times, serif;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background-image: url('imagem2.jpg'); /* Caminho da imagem */
+  background-size: cover;                     /* Cobre a tela toda */
+  background-position: center;                /* Centraliza */
+  background-repeat: no-repeat;               /* Não repete */
+}
+
+    .container { max-width: 600px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 0 10px #ccc; }
+    label, select, input, button { width: 100%; margin: 10px 0; font-size: 16px; }
+    button { background: #28a745; color: white; border: none; padding: 10px; border-radius: 5px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Pedido de Materiais</h2>
+    <form id="pedidoForm">
+      <label>Selecione os Materiais:</label>
+<div id="materiais">
+  <label><input type="checkbox" value="Chave de fenda"> Chave de fenda</label>
+  <label><input type="checkbox" value="Martelo"> Martelo</label>
+  <label><input type="checkbox" value="Parafuso 10mm"> Parafuso 10mm</label>
+  <label><input type="checkbox" value="Porca 8mm"> Porca 8mm</label>
+  <label><input type="checkbox" value="Graxa"> Graxa</label>
+  <label><input type="checkbox" value="Óleo lubrificante"> Óleo lubrificante</label>
+</div>
+
+      <button type="submit">Enviar Pedido</button>
+    </form>
+  </div>
+
+  <script>
+    const usuario = JSON.parse(localStorage.getItem('usuario'));
+    if (!usuario || usuario.tipo !== 'mecanico') {
+      window.location.href = 'index.html';
+    }
+
+    document.getElementById('pedidoForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+const checkboxes = document.querySelectorAll('#materiais input[type="checkbox"]');
+const materiais = Array.from(checkboxes)
+  .filter(cb => cb.checked)
+  .map(cb => cb.value);
+
+      if (materiais.length === 0) {
+        alert('Selecione ao menos um material!');
+        return;
+      }
+
+      const pedido = {
+        nome: usuario.nome,
+        materiais,
+        data: new Date().toLocaleString()
+      };
+
+      const pedidos = JSON.parse(localStorage.getItem('pedidos') || '[]');
+      pedidos.push(pedido);
+      localStorage.setItem('pedidos', JSON.stringify(pedidos));
+
+      alert('Pedido enviado com sucesso!');
+      this.reset();
+    });
+  </script>
+</body>
+</html>

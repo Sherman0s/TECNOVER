@@ -1,0 +1,10 @@
+body {
+
+
+
+  background-image: url('imagem2.jpg'); /* substitua pelo caminho correto */
+  background-size: cover;      /* cobre toda a tela */
+  background-repeat: no-repeat; /* não repete */
+  background-position: center;  /* centraliza */
+  background-attachment: fixed; /* faz com que a imagem fique fixa ao rolar a página */
+}
